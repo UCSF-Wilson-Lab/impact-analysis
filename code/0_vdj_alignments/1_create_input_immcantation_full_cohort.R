@@ -20,6 +20,9 @@ metadata_fh   = params$metadata_file
 metadata      = read.csv(metadata_fh,stringsAsFactors = F,check.names = F)
 THREADS       = params$threads
 
+# Flag for whether this is being run on the HPC or local server
+RUN_ON_SERVER = TRUE
+
 # OUTPUT Results Directories
 vdj_bcr_dir <- "../../../Results/vdj_bcr_full_cohort"
 vdj_tcr_dir <- "../../../Results/vdj_tcr_full_cohort"
@@ -28,8 +31,13 @@ if(!file.exists(vdj_bcr_dir)){dir.create(vdj_bcr_dir,recursive = TRUE)}
 if(!file.exists(vdj_tcr_dir)){dir.create(vdj_tcr_dir,recursive = TRUE)}
 if(!file.exists(results_dir)){dir.create(results_dir,recursive = TRUE)}
 
+# Redefine path based on which device this is run on
+if(RUN_ON_SERVER){
+  metadata$results_directory_path <- paste(metadata$results_directory_server,metadata$results_directory_path_relative,sep = "/")
+}
+
 # Separate TCR and BCR metadata
-metadata     <- metadata[metadata$Project %in% c("IMPACT","Healthy"),]
+metadata     <- metadata[metadata$Project %in% c("IMPACT","IMPACT 3 Yrs","IMPACT Relapse","Healthy","HC Immuno"),]
 metadata_bcr <- metadata[metadata$type %in% "vdj_b",]
 metadata_tcr <- metadata[metadata$type %in% "vdj_t",]
 
