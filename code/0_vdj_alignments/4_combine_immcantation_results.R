@@ -33,7 +33,7 @@ set.seed(12345)
 # 1. Load inputs
 
 # INPUT
-
+setwd("~/rprojects/ImpactAnalysis/impact-analysis/code/0_vdj_alignments/")
 # Immcantation Results directory
 imm_results_bcr_dir <- "../../../Results/results_immcantation_full_cohort/BCR_CSFPB"
 imm_results_tcr_dir <- "../../../Results/results_immcantation_full_cohort/TCR_CSFPB"
