@@ -31,8 +31,7 @@ options(future.globals.maxSize= 40000*1024^2)
 set.seed(12345)
 
 ### Setwd to this script
-setwd(dirname(rstudioapi::getSourceEditorContext()$path))
-
+setwd(dirname(normalizePath(if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) rstudioapi::getSourceEditorContext()$path else sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1]))))
 # 1. Load inputs
 
 # INPUT
