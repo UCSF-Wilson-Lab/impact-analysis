@@ -29,7 +29,7 @@ suppressPackageStartupMessages(library(impactSingleCellToolkit))
 # If running in the terminal add a setwd line below to the folder 'impact-analysis/code/0_vdj_alignments'
 setwd(dirname(normalizePath(if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) rstudioapi::getSourceEditorContext()$path else sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1]))))
 # INPUT and OUTPUT Directories
-param_file_fh = "../../input/input_full_cohort_analysis.json"
+param_file_fh = "../../input/input_full_cohort_immcantation.json"
 params        = fromJSON(file = param_file_fh)
 
 # INPUT
