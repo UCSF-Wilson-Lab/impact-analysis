@@ -13,7 +13,7 @@
 #           - using singularity/apptainer, the paths you specificy are to locations on the server 
 #             not within the immcantation image
 #           - use full file and directory PATHs, no relative PATHs
-# apptainer run immcantation_suite-4.5.0.sif [PATH]/impact-analysis/code/0_vdj_alignments/2_run_immcantation.bash [PATH]/input_immcantation_one_patient [PATH]/results_immcantation_one_patient
+# apptainer exec immcantation_suite-4.5.0.sif [PATH]/impact-analysis/code/0_vdj_alignments/2_run_immcantation.bash [PATH]/input_immcantation_one_patient [PATH]/results_immcantation_one_patient
 
 
 # Arguments

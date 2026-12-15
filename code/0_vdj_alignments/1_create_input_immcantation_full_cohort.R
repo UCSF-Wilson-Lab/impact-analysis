@@ -10,6 +10,22 @@ suppressPackageStartupMessages(library(Biostrings)) # for FASTAs
 suppressPackageStartupMessages(library(rjson))
 suppressPackageStartupMessages(library(impactSingleCellToolkit))
 
+# Set working directory to the folder containing this script
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) &&
+    rstudioapi::isAvailable()) {
+  
+  # Running interactively in RStudio
+  script_path <- rstudioapi::getSourceEditorContext()$path
+  
+} else {
+  # Running from terminal with Rscript
+  args <- commandArgs(trailingOnly = FALSE)
+  script_path <- sub("^--file=", "", args[grep("^--file=", args)])
+}
+if (length(script_path) == 1 && nzchar(script_path)) {
+  setwd(dirname(normalizePath(script_path)))
+}
+
 
 # INPUT and OUTPUT Directories
 param_file_fh = "../../input/input_full_cohort_immcantation.json"
@@ -62,10 +78,15 @@ for (sample in names(bcr_list)) {
     filtered_results_exist <- FALSE
   }
   
-  # Create the symbolic link
-  if(!file.exists(symlink_dir)){
+  # Copy the sample results into the VDJ sub-directory.
+  # Remove any pre-existing (possibly broken) symbolic link first, since
+  # file.exists() follows links and a dangling link would collide with cp -r.
+  if(nzchar(Sys.readlink(symlink_dir))){
+    unlink(symlink_dir)
+  }
+  if(!dir.exists(symlink_dir)){
     if(filtered_results_exist){
-      system(paste("ln -s", sample_dir, symlink_dir))
+      system(paste("cp -rL", sample_dir, symlink_dir))
     }
   }
 }
@@ -89,10 +110,15 @@ for (sample in names(tcr_list)) {
     filtered_results_exist <- FALSE
   }
   
-  # Create the symbolic link
-  if(!file.exists(symlink_dir)){
+  # Copy the sample results into the VDJ sub-directory.
+  # Remove any pre-existing (possibly broken) symbolic link first, since
+  # file.exists() follows links and a dangling link would collide with cp -r.
+  if(nzchar(Sys.readlink(symlink_dir))){
+    unlink(symlink_dir)
+  }
+  if(!dir.exists(symlink_dir)){
     if(filtered_results_exist){
-      system(paste("ln -s", sample_dir, symlink_dir))
+      system(paste("cp -rL", sample_dir, symlink_dir))
     }
   }
 }
