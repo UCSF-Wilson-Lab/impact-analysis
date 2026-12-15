@@ -27,7 +27,7 @@ suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(impactSingleCellToolkit))
 
 # If running in the terminal add a setwd line below to the folder 'impact-analysis/code/0_vdj_alignments'
-#setwd("")
+setwd(dirname(rstudioapi::getSourceEditorContext()$path))
 
 # INPUT and OUTPUT Directories
 param_file_fh = "../../input/input_full_cohort_analysis.json"
@@ -49,7 +49,7 @@ db.heavy <- read_rearrangement(bcr_heavy_fh) %>% as.data.frame()
 db.light <- read_rearrangement(bcr_light_fh) %>% as.data.frame()
 
 # Merge chains
-bcr_df <- mergeVDJresults(db.heavy,db.light,umi.thresh = 3,assay = "bcr")
+bcr_df <- mergeVDJresults(db.heavy,db.light,umi.thresh = 2,assay = "bcr")
 
 # format VDJ unique cell IDs to match scRNA-Seq
 formatUniqueIDcolum <- function(uni_id_column,sep = ":") {
